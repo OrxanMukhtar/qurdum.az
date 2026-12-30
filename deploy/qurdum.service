@@ -1,0 +1,14 @@
+[Unit]
+Description=Qurdum.az
+After=network.target
+
+[Service]
+User=qurdum
+WorkingDirectory=/var/www/qurdum
+ExecStart=/usr/bin/node backend/server.js
+Environment=HOST=127.0.0.1 API_PORT=4174 TRUST_PROXY=1
+EnvironmentFile=/etc/qurdum.env
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
